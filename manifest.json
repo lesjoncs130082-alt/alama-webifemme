@@ -1,0 +1,13 @@
+{
+  "name": "Alma — WebiFemme",
+  "short_name": "Alma",
+  "description": "Ta guide bien-être WebiFemme : décris ce que tu ressens, reçois ta fiche conseil personnalisée.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F9F7F2",
+  "theme_color": "#D9B86C",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

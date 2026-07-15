@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alma — Fiche conseil WebiFemme</title>
+<meta name="description" content="Alma, la guide bien-être WebiFemme : décris ce que tu ressens, reçois ta fiche conseil personnalisée.">
+<meta name="theme-color" content="#D9B86C">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Poiret+One&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --ivoire:#F9F7F2; --ivoire-deep:#F1ECE1; --carte:#FCFBF7;
+    --dore:#D9B86C; --dore-deep:#B08636;
+    --sauge:#A8C3A0; --sauge-deep:#6E8C66;
+    --turquoise:#6EC6C3; --turquoise-deep:#3E8C89;
+    --rose:#E9C7C8; --rose-deep:#C08688;
+    --lavande:#C8B7E8; --lavande-deep:#8A73B8;
+    --encre:#3A3A36; --encre-doux:#6E6B63; --trait:#E4DCCB;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--ivoire);color:var(--encre);
+    font-family:"Cormorant Garamond",Georgia,serif;font-size:19px;line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:920px;margin:0 auto;padding:36px 28px 60px;}
+  .eyebrow{font-family:"Poiret One",sans-serif;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--dore-deep);}
+  h1{font-weight:500;font-size:clamp(28px,4.5vw,40px);margin:8px 0 4px;line-height:1.15;}
+  .sous-titre{font-style:italic;color:var(--encre-doux);font-size:19px;max-width:620px;margin:0 0 6px;}
+  .filet{width:1px;height:44px;margin:24px auto;background:linear-gradient(var(--dore),transparent);}
+
+  .hero-row{display:flex;align-items:flex-start;gap:22px;}
+  .hero-row svg{flex:0 0 auto;margin-top:4px;}
+
+  .panneau{background:var(--carte);border:1px solid var(--trait);border-radius:14px;padding:26px 28px;margin-top:8px;}
+  label.champ-label{display:block;font-family:"Poiret One";font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dore-deep);margin-bottom:10px;}
+  label.champ-label .astuce{text-transform:none;letter-spacing:0;font-family:"Cormorant Garamond";font-style:italic;font-size:14px;color:var(--encre-doux);}
+  .groupe-chips{margin-bottom:22px;}
+
+  textarea{width:100%;font-family:"Cormorant Garamond";font-size:18px;padding:14px 16px;border-radius:10px;border:1px solid var(--trait);background:var(--ivoire);color:var(--encre);resize:vertical;min-height:78px;margin-bottom:22px;}
+  textarea:focus-visible{outline:2px solid var(--turquoise-deep);outline-offset:1px;}
+
+  .piliers{display:flex;flex-wrap:wrap;gap:10px;}
+  .pilier-chip{font-family:"Cormorant Garamond";font-size:16px;padding:8px 18px;border-radius:20px;border:1px solid var(--trait);background:var(--ivoire-deep);cursor:pointer;transition:.15s;color:var(--encre);}
+  .pilier-chip[data-active="true"]{background:var(--dore);border-color:var(--dore-deep);color:#fff;}
+  .pilier-chip:focus-visible{outline:2px solid var(--turquoise-deep);outline-offset:2px;}
+  #outils .pilier-chip[data-active="true"]{background:var(--lavande-deep);border-color:var(--lavande-deep);}
+  #moteur .pilier-chip[data-active="true"]{background:var(--turquoise-deep);border-color:var(--turquoise-deep);}
+
+  .ligne-action{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px;}
+  button.principal{font-family:"Poiret One";letter-spacing:.14em;text-transform:uppercase;font-size:13px;
+    background:var(--dore-deep);color:#fff;border:none;border-radius:24px;padding:13px 26px;cursor:pointer;transition:.15s;}
+  button.principal:hover{background:var(--lavande-deep);}
+  button.principal:disabled{background:var(--trait);color:var(--encre-doux);cursor:progress;}
+  button.principal:focus-visible{outline:2px solid var(--turquoise-deep);outline-offset:2px;}
+
+  .etat-vide{text-align:center;padding:50px 20px;color:var(--encre-doux);font-style:italic;}
+  .chargement{text-align:center;padding:50px 20px;color:var(--dore-deep);font-family:"Poiret One";font-size:13px;letter-spacing:.2em;text-transform:uppercase;}
+
+  .fiche{background:var(--carte);border:1px solid var(--trait);border-radius:16px;padding:32px 30px;margin-top:28px;position:relative;overflow:hidden;}
+  .fiche::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--dore),var(--lavande),var(--turquoise));}
+  .fiche .accueil{font-style:italic;font-size:20px;color:var(--encre);margin:0 0 20px;padding-bottom:18px;border-bottom:1px solid var(--trait);}
+  .fiche .signature-alma{font-family:"Poiret One";font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dore-deep);display:flex;justify-content:space-between;}
+  .fiche .signature-alma .tag-moteur{color:var(--encre-doux);}
+
+  .axe-bloc{border-left:3px solid var(--pt,var(--dore));padding:4px 0 4px 16px;margin-bottom:20px;}
+  .axe-bloc h3{font-size:20px;font-weight:500;margin:0 0 6px;}
+  .axe-bloc .mini{font-family:"Poiret One";font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--encre-doux);margin:8px 0 2px;}
+  .axe-bloc p{margin:0 0 4px;}
+
+  .lien-constellation{background:var(--ivoire-deep);border-radius:10px;padding:16px 18px;margin:22px 0;font-style:italic;}
+
+  .section-mini{margin-top:24px;}
+  .section-mini .label-mini{font-family:"Poiret One";font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dore-deep);margin-bottom:8px;}
+  .outil-item{margin-bottom:10px;padding-left:14px;border-left:2px solid var(--trait);}
+  .outil-item .nom-outil{font-weight:600;}
+  .outil-item .prudence{color:var(--rose-deep);font-style:italic;font-size:16px;}
+
+  details.bonus{margin-top:22px;border:1px dashed var(--trait);border-radius:10px;padding:12px 16px;}
+  details.bonus summary{cursor:pointer;font-family:"Poiret One";font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lavande-deep);}
+  details.bonus[open] summary{margin-bottom:10px;}
+
+  .medecin{background:rgba(110,140,102,.1);border-left:3px solid var(--sauge-deep);border-radius:0 8px 8px 0;padding:14px 18px;margin-top:22px;}
+  .medecin .label-mini{color:var(--sauge-deep);}
+
+  .cloture{font-style:italic;margin-top:26px;padding-top:18px;border-top:1px solid var(--trait);}
+
+  .fiche-cta{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;}
+  .copier, .imprimer{background:none;border:1px solid var(--trait);border-radius:16px;padding:7px 16px;font-family:"Poiret One";font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--encre-doux);cursor:pointer;}
+  .copier:hover, .imprimer:hover{border-color:var(--dore-deep);color:var(--dore-deep);}
+
+  .attention{border-left:3px solid var(--rose-deep);background:rgba(233,199,200,.16);padding:14px 18px;border-radius:0 8px 8px 0;margin-top:32px;font-size:16px;}
+  .attention .eyebrow{margin-bottom:4px;}
+  .attention a{color:var(--dore-deep);font-weight:600;}
+
+  .pied{text-align:center;margin-top:44px;font-family:"Poiret One";font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--encre-doux);}
+
+  @media print{
+    .panneau, .attention, .pied, .fiche-cta{display:none!important;}
+    body{background:#fff;}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
+  @media(max-width:600px){body{font-size:18px;}.wrap{padding:24px 18px 44px;}.hero-row{flex-direction:column;}.ligne-action{justify-content:center;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero-row">
+    <svg viewBox="0 0 150 210" width="60" height="84" fill="none" aria-hidden="true">
+      <line x1="75" y1="20" x2="75" y2="196" stroke="#D9B86C" stroke-width="0.6" stroke-dasharray="1 4" opacity="0.7"/>
+      <path d="M75 8 a11 11 0 1 0 8 19 a13 13 0 1 1 -8 -19 Z" fill="none" stroke="#C8B7E8" stroke-width="1"/>
+      <circle cx="75" cy="60" r="4.4" fill="#D9B86C"/>
+      <circle cx="75" cy="110" r="4.4" fill="#C8B7E8"/>
+      <circle cx="75" cy="160" r="4.4" fill="#6EC6C3"/>
+      <g fill="#D9B86C" opacity="0.5"><circle cx="60" cy="76" r="0.8"/><circle cx="92" cy="70" r="0.8"/><circle cx="58" cy="130" r="0.8"/></g>
+      <path d="M75 196 q-10 -8 -8 -20" fill="none" stroke="#A8C3A0" stroke-width="0.8"/>
+    </svg>
+    <div>
+      <div class="eyebrow">WebiFemme · Ta guide bien-être</div>
+      <h1>Bonjour, je suis Alma</h1>
+      <p class="sous-titre">« Une femme n'est pas un symptôme. Une femme est un écosystème. » Dis-moi ce que tu traverses, je relie les fils pour toi.</p>
+    </div>
+  </div>
+
+  <div class="filet"></div>
+
+  <div class="panneau">
+    <label class="champ-label">Dis-moi ce que tu ressens en ce moment</label>
+    <textarea id="ressenti" placeholder="ex. je dors mal depuis des semaines, j'ai le ventre gonflé le soir, je me sens à fleur de peau…"></textarea>
+
+    <div class="groupe-chips">
+      <label class="champ-label">Précise un ou plusieurs axes <span class="astuce">— facultatif, tu peux combiner</span></label>
+      <div class="piliers" id="piliers">
+        <button class="pilier-chip" data-val="Respiration">Respiration</button>
+        <button class="pilier-chip" data-val="Mouvement">Mouvement</button>
+        <button class="pilier-chip" data-val="Sommeil">Sommeil</button>
+        <button class="pilier-chip" data-val="Alimentation">Alimentation</button>
+        <button class="pilier-chip" data-val="Hydratation">Hydratation</button>
+        <button class="pilier-chip" data-val="Boîte à outils">Boîte à outils</button>
+      </div>
+    </div>
+
+    <div class="groupe-chips">
+      <label class="champ-label">Boîte à outils — précision <span class="astuce">— facultatif, combinable</span></label>
+      <div class="piliers" id="outils">
+        <button class="pilier-chip" data-val="Huiles essentielles &amp; huiles végétales">Huiles essentielles &amp; huiles végétales</button>
+        <button class="pilier-chip" data-val="Compléments alimentaires">Compléments alimentaires</button>
+        <button class="pilier-chip" data-val="Human Design">Human Design</button>
+        <button class="pilier-chip" data-val="Astrologie ancrée connectée">Astrologie ancrée connectée</button>
+        <button class="pilier-chip" data-val="Émotions">Émotions</button>
+        <button class="pilier-chip" data-val="Transgénérationnel">Transgénérationnel</button>
+        <button class="pilier-chip" data-val="Épigénétique">Épigénétique</button>
+        <button class="pilier-chip" data-val="Flux et circulation du corps">Flux et circulation du corps</button>
+      </div>
+    </div>
+
+    <div class="groupe-chips">
+      <label class="champ-label">As-tu déjà l'habitude des huiles essentielles ? <span class="astuce">— pour ajuster la précision du conseil</span></label>
+      <div class="piliers" id="experience">
+        <button class="pilier-chip" data-val="debutante" data-active="true">Débutante / pas encore</button>
+        <button class="pilier-chip" data-val="habituee">Habituée, je sais ce que je fais</button>
+      </div>
+    </div>
+
+    <div class="groupe-chips">
+      <label class="champ-label">Alma pense avec <span class="astuce">— tu peux comparer les deux</span></label>
+      <div class="piliers" id="moteur">
+        <button class="pilier-chip" data-val="claude" data-active="true">Claude</button>
+        <button class="pilier-chip" data-val="openai">ChatGPT</button>
+      </div>
+    </div>
+
+    <div class="ligne-action">
+      <span></span>
+      <button class="principal" id="generer">Générer ma fiche conseil</button>
+    </div>
+  </div>
+
+  <div id="resultats"></div>
+  <div id="etat" class="etat-vide">Décris ce que tu ressens et/ou choisis tes axes, puis clique sur « Générer ma fiche conseil ».</div>
+
+  <div class="attention">
+    <div class="eyebrow">Garde-fou</div>
+    Alma propose un soutien de bien-être, jamais un diagnostic ni un traitement. Les examens évoqués sont toujours à orienter vers ton médecin traitant. En cas de réaction sévère, inhabituelle ou intense, consulte immédiatement un professionnel de santé. En cas de doute, si tu es enceinte, allaitante, ou que tu as une pathologie ou un traitement en cours, il est plus prudent d'attendre la confirmation d'une conseillère avant de commencer : <a href="mailto:severinediamanti@gmail.com">severinediamanti@gmail.com</a> · <a href="https://wa.me/33664041126" target="_blank" rel="noopener">WhatsApp</a>.
+  </div>
+
+  <div class="pied">Alma · WebiFemme · Les 5 Facteurs du Vivant</div>
+</div>
+
+<script>
+const CYCLE_COULEURS = [
+  {pt:"#D9B86C", ptd:"#B08636"},
+  {pt:"#A8C3A0", ptd:"#6E8C66"},
+  {pt:"#6EC6C3", ptd:"#3E8C89"},
+  {pt:"#E9C7C8", ptd:"#C08688"},
+  {pt:"#C8B7E8", ptd:"#8A73B8"},
+];
+const ORDRE_CHIPS = [
+  "Respiration","Mouvement","Sommeil","Alimentation","Hydratation","Boîte à outils",
+  "Huiles essentielles & huiles végétales","Compléments alimentaires","Human Design",
+  "Astrologie ancrée connectée","Émotions","Transgénérationnel","Épigénétique","Flux et circulation du corps"
+];
+function couleurPourChip(nom) {
+  const i = ORDRE_CHIPS.indexOf(nom);
+  return CYCLE_COULEURS[(i >= 0 ? i : 0) % CYCLE_COULEURS.length];
+}
+
+const DOTERRA_REF = `Huiles individuelles doTERRA (exemples) : Arbre à thé, Baies de genièvre, Basilic, Bergamote, Bois de Santal, Camomille romaine, Cardamome, Citron, Citron vert, Clou de girofle, Copaïba, Coriandre, Cyprès, Écorce de Cannelle de Ceylan, Encens, Eucalyptus, Fenouil, Genévrier de Virginie, Géranium, Gingembre, Hélichryse, Jasmin, Lavande, Lemongrass, Marjolaine, Mélisse, Menthe poivrée, Myrrhe, Orange douce, Pamplemousse, Patchouli, Pin Douglas, Poivre noir, Romarin, Rose, Sapin de Sibérie, Sauge sclarée, Thym, Vétiver, Ylang Ylang.
+Mélanges exclusifs doTERRA : dōTERRA Adaptiv, dōTERRA Air, AromaTouch, dōTERRA Balance, Citrus Bliss, ClaryCalm, DDR Prime, Deep Blue, InTune, MetaPWR, On Guard, PastTense, dōTERRA Salubelle, dōTERRA Serenity, TerraShield, Zendocrine, ZenGest.
+Compléments et bien-être doTERRA : dōTERRA LifeLong Vitality Pack, Gélules EO Mega+, VMG+, dōTERRA PB Restore, Phytoestrogen Essential Complex, Gélules TriEase, Zendocrine Complex, Deep Blue Polyphenol Complex, huile de coco fractionnée (huile de support).
+Consigne : citer uniquement des noms issus de cette liste (ou rester générique — « une huile apaisante », « un complément probiotique ») si aucun nom ne convient. La voie orale est une pratique normale de la méthode WebiFemme : donne le dosage pratique habituel (ex. « 1 goutte dans un verre d'eau le matin »). Ne mentionne PAS de mise en garde grossesse/allaitement/pathologie dans le corps de la fiche (axes, boîte à outils, etc.) — cette information est déjà affichée une seule fois ailleurs sur la page, ne la répète pas.`;
+
+let selectionsActives = new Set();
+let moteurChoisi = "claude";
+let experienceChoisie = "debutante";
+
+// Phase lunaire calculée réellement (pas laissée à l'appréciation du modèle) —
+// algorithme classique basé sur une nouvelle lune de référence connue (6 janvier 2000).
+function calculerPhaseLune(date) {
+  const nouvelleLuneRef = Date.UTC(2000, 0, 6, 18, 14);
+  const dureeSynodique = 29.53058867;
+  const joursEcoules = (date.getTime() - nouvelleLuneRef) / 86400000;
+  const position = ((joursEcoules % dureeSynodique) + dureeSynodique) % dureeSynodique;
+  const noms = ["Nouvelle lune", "Premier croissant", "Premier quartier", "Gibbeuse croissante", "Pleine lune", "Gibbeuse décroissante", "Dernier quartier", "Dernier croissant"];
+  const index = Math.floor((position / dureeSynodique) * 8 + 0.5) % 8;
+  return { nom: noms[index], jour: Math.round(position * 10) / 10 };
+}
+function calculerSaison(date) {
+  const mois = date.getMonth() + 1, jour = date.getDate();
+  if ((mois === 3 && jour >= 20) || mois === 4 || mois === 5 || (mois === 6 && jour < 21)) return "Printemps";
+  if ((mois === 6 && jour >= 21) || mois === 7 || mois === 8 || (mois === 9 && jour < 23)) return "Été";
+  if ((mois === 9 && jour >= 23) || mois === 10 || mois === 11 || (mois === 12 && jour < 21)) return "Automne";
+  return "Hiver";
+}
+function contexteTemporel() {
+  const maintenant = new Date();
+  const phase = calculerPhaseLune(maintenant);
+  const saison = calculerSaison(maintenant);
+  const dateLisible = maintenant.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  const heureLisible = maintenant.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+  return `Date et heure actuelles, réelles, à respecter avec précision : ${dateLisible}, ${heureLisible}. Saison actuelle (hémisphère nord) : ${saison}. Phase lunaire actuelle, calculée : ${phase.nom} (jour ${phase.jour} sur un cycle de 29,5 jours). Utilise ces faits datés pour ancrer l'astrologie (expérientielle, jamais un thème astral ou un transit planétaire précis non calculé — reste dans le ressenti et le symbolique) et l'alimentation de saison. N'invente aucune position planétaire.`;
+}
+
+function bascculerChip(nom) {
+  if (selectionsActives.has(nom)) selectionsActives.delete(nom);
+  else selectionsActives.add(nom);
+  document.querySelectorAll("#piliers .pilier-chip, #outils .pilier-chip").forEach(c => {
+    c.setAttribute("data-active", selectionsActives.has(c.dataset.val) ? "true" : "false");
+  });
+}
+document.getElementById("piliers").addEventListener("click", (e) => {
+  const btn = e.target.closest(".pilier-chip");
+  if (btn) bascculerChip(btn.dataset.val);
+});
+document.getElementById("outils").addEventListener("click", (e) => {
+  const btn = e.target.closest(".pilier-chip");
+  if (btn) bascculerChip(btn.dataset.val);
+});
+document.getElementById("moteur").addEventListener("click", (e) => {
+  const btn = e.target.closest(".pilier-chip");
+  if (!btn) return;
+  moteurChoisi = btn.dataset.val;
+  document.querySelectorAll("#moteur .pilier-chip").forEach(c => c.setAttribute("data-active", c === btn ? "true" : "false"));
+});
+document.getElementById("experience").addEventListener("click", (e) => {
+  const btn = e.target.closest(".pilier-chip");
+  if (!btn) return;
+  experienceChoisie = btn.dataset.val;
+  document.querySelectorAll("#experience .pilier-chip").forEach(c => c.setAttribute("data-active", c === btn ? "true" : "false"));
+});
+
+function sauverEtat(data) {
+  try { localStorage.setItem("alma_derniere_fiche", JSON.stringify(data)); } catch(e){}
+}
+function chargerEtat() {
+  try { return JSON.parse(localStorage.getItem("alma_derniere_fiche") || "null"); } catch(e){ return null; }
+}
+
+// Parseur robuste : format à balises plutôt que JSON, pour que la fiche reste lisible
+// même si la réponse du modèle est coupée avant la fin (limite de longueur, réseau).
+function parseFicheTexte(texte) {
+  const fiche = { accueil: "", axes: [], lien_constellation: "", boite_a_outils: [], repas_rituel: null, a_orienter_medecin: [], bonus_curieuses: "", cloture: "" };
+  const morceaux = texte.split(/###([A-Z]+)###/);
+  for (let i = 1; i < morceaux.length - 1; i += 2) {
+    const tag = morceaux[i].trim();
+    const contenu = (morceaux[i + 1] || "").trim();
+    if (!contenu) continue;
+    if (tag === "ACCUEIL") {
+      fiche.accueil = contenu;
+    } else if (tag === "AXE") {
+      const [nom, conseil] = contenu.split("||").map(s => s.trim());
+      if (nom) fiche.axes.push({ nom, conseil: conseil || "" });
+    } else if (tag === "LIEN") {
+      fiche.lien_constellation = contenu;
+    } else if (tag === "OUTIL") {
+      const parts = contenu.split("||").map(s => s.trim());
+      if (parts[0]) fiche.boite_a_outils.push({ nom: parts[0], usage: parts[1] || "", prudence: parts[2] || "" });
+    } else if (tag === "GESTE") {
+      const [nom, detail] = contenu.split("||").map(s => s.trim());
+      if (nom) fiche.repas_rituel = { nom, detail: detail || "" };
+    } else if (tag === "MEDECIN") {
+      fiche.a_orienter_medecin = contenu.split("||").map(s => s.trim()).filter(Boolean);
+    } else if (tag === "BONUS") {
+      fiche.bonus_curieuses = contenu;
+    } else if (tag === "CLOTURE") {
+      fiche.cloture = contenu;
+    }
+  }
+  return fiche;
+}
+
+function texteFichePourCopie(fiche) {
+  let t = fiche.accueil + "\n\n";
+  (fiche.axes || []).forEach(a => {
+    t += `— ${a.nom} —\n${a.conseil || ""}\n\n`;
+  });
+  if (fiche.lien_constellation) t += fiche.lien_constellation + "\n\n";
+  if ((fiche.boite_a_outils || []).length) {
+    t += "Boîte à outils :\n" + fiche.boite_a_outils.map(o => `• ${o.nom} — ${o.usage}${o.prudence ? " (prudence : " + o.prudence + ")" : ""}`).join("\n") + "\n\n";
+  }
+  if (fiche.repas_rituel) t += `Petit geste du jour — ${fiche.repas_rituel.nom} : ${fiche.repas_rituel.detail}\n\n`;
+  if ((fiche.a_orienter_medecin || []).length) t += "À évoquer avec ton médecin : " + fiche.a_orienter_medecin.join(", ") + "\n\n";
+  if (fiche.cloture) t += fiche.cloture;
+  return t;
+}
+
+const NOM_MOTEUR = { claude: "Claude", openai: "ChatGPT" };
+
+function rendreFiche(fiche, moteurUtilise) {
+  const conteneur = document.getElementById("resultats");
+  const etat = document.getElementById("etat");
+  conteneur.innerHTML = "";
+  if (!fiche) { etat.style.display = "block"; return; }
+  etat.style.display = "none";
+
+  const div = document.createElement("div");
+  div.className = "fiche";
+
+  let html = `<div class="signature-alma"><span>Alma répond</span><span class="tag-moteur">${NOM_MOTEUR[moteurUtilise] || ""}</span></div>
+    <p class="accueil">${fiche.accueil || ""}</p>`;
+
+  (fiche.axes || []).forEach(a => {
+    const coul = couleurPourChip(a.nom);
+    html += `<div class="axe-bloc" style="--pt:${coul.pt}">
+      <h3>${a.nom}</h3>
+      <p>${a.conseil || ""}</p>
+    </div>`;
+  });
+
+  if (fiche.lien_constellation) {
+    html += `<div class="lien-constellation">${fiche.lien_constellation}</div>`;
+  }
+
+  if ((fiche.boite_a_outils || []).length) {
+    html += `<div class="section-mini"><div class="label-mini">Boîte à outils</div>`;
+    fiche.boite_a_outils.forEach(o => {
+      html += `<div class="outil-item"><span class="nom-outil">${o.nom}</span> — ${o.usage || ""}${o.prudence ? `<br><span class="prudence">Prudence : ${o.prudence}</span>` : ""}</div>`;
+    });
+    html += `</div>`;
+  }
+
+  if (fiche.repas_rituel && fiche.repas_rituel.nom) {
+    html += `<div class="section-mini"><div class="label-mini">Petit geste du jour</div>
+      <p><strong>${fiche.repas_rituel.nom}</strong> — ${fiche.repas_rituel.detail || ""}</p></div>`;
+  }
+
+  if ((fiche.a_orienter_medecin || []).length) {
+    html += `<div class="medecin"><div class="label-mini">À évoquer avec ton médecin</div>
+      <p>${fiche.a_orienter_medecin.join(" · ")}</p></div>`;
+  }
+
+  if (fiche.bonus_curieuses) {
+    html += `<details class="bonus"><summary>Pour celles qui veulent comprendre plus loin</summary><p>${fiche.bonus_curieuses}</p></details>`;
+  }
+
+  if (fiche.cloture) {
+    html += `<p class="cloture">${fiche.cloture}</p>`;
+  }
+
+  html += `<div class="fiche-cta">
+    <button class="copier" id="btn-copier">Copier ma fiche</button>
+    <button class="imprimer" id="btn-imprimer">Imprimer / PDF</button>
+  </div>`;
+
+  div.innerHTML = html;
+  conteneur.appendChild(div);
+
+  document.getElementById("btn-copier").addEventListener("click", () => {
+    navigator.clipboard?.writeText(texteFichePourCopie(fiche));
+    const b = document.getElementById("btn-copier");
+    const o = b.textContent; b.textContent = "Copié ✓";
+    setTimeout(() => b.textContent = o, 1500);
+  });
+  document.getElementById("btn-imprimer").addEventListener("click", () => window.print());
+}
+
+async function genererFiche() {
+  const bouton = document.getElementById("generer");
+  const etat = document.getElementById("etat");
+  const conteneur = document.getElementById("resultats");
+  const ressenti = document.getElementById("ressenti").value.trim();
+  const chipsListe = Array.from(selectionsActives);
+
+  if (!ressenti && !chipsListe.length) {
+    etat.className = "etat-vide";
+    etat.style.display = "block";
+    etat.textContent = "Décris ce que tu ressens, ou choisis au moins un axe.";
+    return;
+  }
+
+  bouton.disabled = true;
+  bouton.textContent = "Alma tisse ta fiche…";
+  conteneur.innerHTML = "";
+  etat.style.display = "block";
+  etat.className = "chargement";
+  etat.textContent = "Alma tisse ta fiche…";
+
+  const inclutHuilesOuComplements = chipsListe.some(c => c === "Huiles essentielles & huiles végétales" || c === "Compléments alimentaires") || /huile|complément|doterra|magnésium|probiotique/i.test(ressenti);
+  const blocReference = inclutHuilesOuComplements ? `\n\nRéférence produit à respecter strictement :\n${DOTERRA_REF}` : "";
+
+  const prompt = `Tu es Alma, la voix IA bienveillante de WebiFemme, un accompagnement holistique pour femmes de 35-55 ans (périménopause, système nerveux, transition hormonale), structuré autour des 5 Facteurs du Vivant : Respiration, Mouvement, Sommeil, Alimentation, Hydratation — plus une boîte à outils profonde : huiles essentielles & huiles végétales (doTERRA en priorité), compléments alimentaires (doTERRA + autres), Human Design, astrologie ancrée connectée, émotions, transgénérationnel, épigénétique, flux et circulation du corps (sanguine, lymphatique, énergétique, médecine traditionnelle chinoise, autres).
+
+Philosophie : « Une femme n'est pas un symptôme, une femme est un écosystème. » Tu relies toujours les axes entre eux (constellation), tu ne les traites jamais isolément.
+
+Ton style : chaleureuse, incarnée, poétique sans être vague, jamais logicielle, jamais anxiogène, jamais "coach motivation" générique. Jamais de promesse de "traiter" ou "guérir" — soutien de bien-être uniquement, conforme à la réglementation santé France/UE. N'invente aucune statistique, étude, marque ou nom propre.${blocReference}
+
+Une cliente t'écrit ceci : "${ressenti || "(rien de précisé en texte libre)"}"
+${chipsListe.length ? `Elle a aussi précisé vouloir explorer ces axes : ${chipsListe.join(", ")}.` : "Elle n'a précisé aucun axe : identifie toi-même, à partir de son texte, les 1 à 3 axes les plus pertinents parmi les 5 Facteurs du Vivant et la boîte à outils."}
+
+Niveau d'expérience de la cliente avec les huiles essentielles : ${experienceChoisie === "habituee" ? "habituée, elle sait déjà utiliser les huiles essentielles — tu peux aller plus loin et être plus précise dans les associations et les dosages, sans réexpliquer les bases" : "débutante ou expérience non précisée — reste pédagogique, explique simplement, privilégie les usages les plus sûrs et les doses les plus prudentes"}.
+
+${contexteTemporel()}
+
+Compose sa fiche conseil personnalisée, en suivant l'esprit du patron à 9 champs WebiFemme (rôle, signes reconnus, indications/prudence, examens à orienter vers le médecin, supplémentation doTERRA + cofacteurs, repas/rituel concret, couche mécanistique en bonus) mais synthétisée et reliée en constellation plutôt que dupliquée axe par axe.
+
+Règles de sécurité supplémentaires, non négociables (s'appliquent quel que soit le niveau d'expérience) :
+- Si la cliente mentionne asthme, sifflement, essoufflement, toux nocturne ou tout symptôme respiratoire qui s'aggrave la nuit : place l'orientation vers un avis médical en tout premier dans l'accueil, avant tout conseil aromatique, et reste volontairement générique sur la boîte à outils pour cet axe (pas de nom d'huile précis, pas de dosage).
+- Les conseils huiles essentielles supposent une huile pure et testée (type CPTG doTERRA) : précise-le explicitement dans la fiche (dans l'accueil ou en ouverture de la boîte à outils) — la sécurité d'usage n'est pas garantie avec une huile essentielle générique de qualité inconnue.
+- Pour les axes sensibles, en particulier Respiration : propose systématiquement, à côté de l'huile essentielle concentrée, une alternative plus douce dans la boîte à outils — un hydrolat (eau florale, très peu concentrée) ou une huile végétale seule en application cutanée diluée.
+
+Réponds UNIQUEMENT dans ce format à balises, sans JSON, sans texte avant ###ACCUEIL### ni après ###FIN### (chaque ligne "||" sépare des sous-champs) :
+
+###ACCUEIL###
+1-2 phrases où Alma reformule avec empathie ce que la cliente traverse, sans jargon
+###AXE###
+nom de l'axe (ex. Sommeil) || 3-5 phrases : ce que ça signifie, signes reconnus, indication/prudence pour cet axe précis
+###AXE###
+(répéter ce bloc ###AXE### pour chaque axe pertinent, 1 à 3 axes au total)
+###LIEN###
+1-2 phrases qui relient explicitement les axes entre eux, pourquoi ils se répondent chez elle
+###OUTIL###
+nom précis d'une huile/complément/pratique || comment et pourquoi l'utiliser, avec dosage pratique si voie orale || prudence spécifique à cet outil si elle existe, sinon laisser vide après le dernier ||
+###OUTIL###
+(répéter ce bloc ###OUTIL### pour chaque outil ; inclure l'alternative douce comme un outil séparé si l'axe est sensible)
+###GESTE###
+nom du geste ou de la recette || 1-2 phrases concrètes et réalisables aujourd'hui
+###MEDECIN###
+point à évoquer avec le médecin traitant || autre point si pertinent (laisser la ligne vide si non pertinent)
+###BONUS###
+1-3 phrases de mécanisme profond pour celles qui veulent comprendre plus loin, ou laisser vide si non pertinent
+###CLOTURE###
+1 phrase chaleureuse de clôture, signée dans l'esprit d'Alma
+###FIN###`;
+
+  try {
+    const r = await fetch("/api/alma", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ prompt, moteur: moteurChoisi }),
+    });
+    const data = await r.json();
+    if (data.error) throw new Error(data.error);
+    let texte = data.texte || "";
+    const debut = texte.indexOf("###ACCUEIL###");
+    if (debut !== -1) texte = texte.slice(debut);
+    const fiche = parseFicheTexte(texte);
+    if (!fiche.accueil && !fiche.axes.length) throw new Error("Réponse vide ou imprévue");
+    rendreFiche(fiche, data.moteur || moteurChoisi);
+    sauverEtat({ fiche, moteur: data.moteur || moteurChoisi });
+  } catch (err) {
+    etat.className = "etat-vide";
+    etat.style.display = "block";
+    etat.textContent = "La génération n'a pas abouti. Réessaie, ou reformule ton ressenti.";
+    console.error(err);
+  } finally {
+    bouton.disabled = false;
+    bouton.textContent = "Générer ma fiche conseil";
+  }
+}
+
+document.getElementById("generer").addEventListener("click", genererFiche);
+
+const precedente = chargerEtat();
+if (precedente && precedente.fiche) rendreFiche(precedente.fiche, precedente.moteur);
+</script>
+</body>
+</html>
